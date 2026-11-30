@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a7e">
+  <meta name="description" content="A fresh start after a great night. Clean X offers post-party cleanup for StFX students.">
+  <title>Clean X — Your morning-after clean-up crew</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #252326;
+      --muted: #646168;
+      --blue: #174a7e;
+      --blue-dark: #10365d;
+      --gold: #d8b968;
+      --paper: #fff;
+      --white: #fff;
+      --line: #e6e2e0;
+      --shadow: 0 18px 48px rgb(35 24 27 / 10%);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    .page[hidden] { display: none; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 3px solid var(--blue);
+      background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.15rem; font-weight: 850; letter-spacing: -.06em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 4px; background: var(--blue); color: var(--white); font-size: 1rem; letter-spacing: -.08em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { text-decoration: none; font-size: .91rem; font-weight: 650; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+    .nav-links .nav-cta { padding: 11px 17px; border-radius: 4px; background: var(--blue); color: var(--white); }
+    .nav-links .nav-cta:hover, .nav-links .nav-cta:focus-visible { background: var(--blue-dark); color: var(--white); }
+
+    .hero { position: relative; overflow: hidden; padding: 82px 0 86px; background: #f5f3f1; }
+    .hero::after { position: absolute; z-index: 0; top: 0; right: 0; width: 8px; height: 100%; background: var(--gold); content: ""; }
+    .hero-grid { position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { width: 8px; height: 8px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin-bottom: 22px; font-size: clamp(3.2rem, 7vw, 5.7rem); line-height: .98; letter-spacing: -.075em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 500px; margin-bottom: 30px; color: var(--muted); font-size: 1.13rem; line-height: 1.75; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 0; border-radius: 4px; background: var(--blue); color: var(--white); font-weight: 750; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--blue-dark); }
+    .button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #6f9dc9; outline-offset: 3px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 20px; color: var(--muted); font-size: .86rem; }
+    .hero-note span { color: var(--blue); font-size: 1.1rem; }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .art-card { position: relative; width: min(100%, 410px); min-height: 310px; padding: 30px; border: 1px solid #e6dedc; border-left: 6px solid var(--blue); border-radius: 4px; background: var(--white); box-shadow: var(--shadow); }
+    .art-card::before { position: absolute; top: 0; right: 0; width: 9px; height: 100%; background: #f1e7ce; content: ""; }
+    .sun { position: absolute; top: 44px; right: 33px; z-index: 1; width: 28px; height: 28px; border: 2px solid var(--gold); border-radius: 50%; }
+    .art-label { position: relative; z-index: 1; color: var(--blue); font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .art-title { position: relative; z-index: 1; max-width: 240px; margin: 27px 0 25px; font-size: 2.45rem; line-height: 1.03; letter-spacing: -.07em; }
+    .sparkles { position: absolute; right: 36px; bottom: 60px; color: var(--blue); font-size: 2.2rem; }
+    .checklist { display: grid; gap: 11px; max-width: 250px; }
+    .check-item { display: flex; align-items: center; gap: 10px; color: #4a4547; font-size: .89rem; font-weight: 650; }
+    .check-icon { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 3px; background: var(--blue); color: white; font-size: .74rem; }
+    .floating-tag { position: absolute; right: -16px; bottom: 39px; padding: 13px 17px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); box-shadow: 0 10px 32px rgb(35 24 27 / 12%); font-size: .82rem; font-weight: 750; }
+
+    .details { padding: 32px 0 86px; }
+    .section-heading { max-width: 650px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin-bottom: 12px; font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.06em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); line-height: 1.7; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card { padding: 25px; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 4px; background: var(--white); }
+    .feature-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 4px; background: #f5f0e5; color: var(--blue); font-size: 1.2rem; }
+    .feature-card h3 { margin-bottom: 8px; font-size: 1.07rem; letter-spacing: -.025em; }
+    .feature-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+
+    .booking { padding: 78px 0 88px; background: #f5f3f1; }
+    .booking-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 64px; }
+    .booking-intro { position: sticky; top: 112px; }
+    .booking-intro h2 { margin-bottom: 16px; font-size: clamp(2.35rem, 4vw, 3.5rem); line-height: 1.03; letter-spacing: -.07em; }
+    .booking-intro > p { color: var(--muted); line-height: 1.75; }
+    .booking-points { display: grid; gap: 13px; margin: 25px 0 0; padding: 0; list-style: none; }
+    .booking-points li { display: flex; gap: 10px; color: #4a4547; font-size: .91rem; }
+    .booking-points li::before { color: var(--blue); font-weight: 900; content: "✓"; }
+    .form-card { padding: 32px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 4px; background: var(--white); box-shadow: 0 18px 55px rgb(35 24 27 / 7%); }
+    .form-card h3 { margin-bottom: 7px; font-size: 1.35rem; letter-spacing: -.04em; }
+    .form-intro { margin-bottom: 25px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 14px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: .83rem; font-weight: 750; }
+    input, select, textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid #d8d3d1; border-radius: 4px; background: #fff; color: var(--ink); }
+    input::placeholder, textarea::placeholder { color: #9aa59e; }
+    textarea { min-height: 88px; resize: vertical; }
+    .form-foot { display: grid; gap: 13px; margin-top: 21px; }
+    .privacy-note { margin: 0; color: var(--muted); font-size: .79rem; line-height: 1.55; }
+    .submit-button { width: 100%; }
+    .confirmation { display: none; margin-top: 19px; padding: 15px 16px; border: 1px solid #dfd0a9; border-radius: 4px; background: #fbf8ef; color: #493a26; font-size: .89rem; line-height: 1.6; }
+    .confirmation.is-visible { display: block; }
+
+    .site-footer { padding: 27px 0; background: #292427; color: #f7f4f3; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-inner .brand-mark { background: var(--gold); color: #292427; }
+    .footer-inner p { margin: 0; color: #d0c9cb; font-size: .83rem; }
+    .reservation-heading { padding: 48px 0 36px; border-bottom: 1px solid var(--line); background: #f5f3f1; }
+    .reservation-heading h1 { margin-bottom: 12px; font-size: clamp(2.5rem, 5vw, 4rem); }
+    .reservation-heading p { max-width: 650px; margin-bottom: 18px; color: var(--muted); line-height: 1.7; }
+    .back-home { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .9rem; font-weight: 750; text-decoration: none; }
+    .back-home:hover { color: var(--blue-dark); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .hero { padding: 62px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-art { min-height: 340px; }
+      .art-card { width: min(100% - 22px, 410px); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { display: grid; grid-template-columns: 48px 1fr; column-gap: 13px; }
+      .feature-icon { grid-row: span 2; margin-bottom: 0; }
+      .feature-card h3 { align-self: end; }
+      .booking-grid { grid-template-columns: 1fr; gap: 30px; }
+      .booking-intro { position: static; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .82rem; }
+      .nav-links .nav-cta { padding: 10px 13px; }
+      .hero { padding-top: 49px; }
+      h1 { font-size: clamp(3rem, 15vw, 4.3rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-art { min-height: 310px; }
+      .art-card { min-height: 290px; padding: 24px; }
+      .art-title { font-size: 2.1rem; }
+      .floating-tag { right: -3px; bottom: 19px; }
+      .details { padding-bottom: 62px; }
+      .booking { padding: 62px 0; }
+      .form-card { padding: 23px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Clean X home">
+        <span class="brand-mark" aria-hidden="true">CX</span>
+        <span>clean x</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" data-route-link="home">Home</a>
+        <a class="nav-cta" href="#reservation" data-route-link="reservation">Reservations <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page" id="home-page" data-page="home">
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">Made for StFX students</p>
+          <h1>Good night.<br><span>Fresh start.</span></h1>
+          <p class="hero-copy">Had a great night? Leave the morning-after mess to us. Clean X is your friendly post-party clean-up crew, so you can get back to campus life.</p>
+          <a class="button" href="#reservation">Book your clean-up <span aria-hidden="true">→</span></a>
+          <p class="hero-note"><span aria-hidden="true">✳</span> A little less mess. A lot more weekend.</p>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a tidy, refreshed space">
+          <div class="art-card">
+            <span class="art-label">The morning-after reset</span>
+            <span class="sun" aria-hidden="true"></span>
+            <h2 class="art-title">We handle<br>the aftermath.</h2>
+            <div class="checklist">
+              <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span> Common areas refreshed</div>
+              <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span> Surfaces wiped down</div>
+              <div class="check-item"><span class="check-icon" aria-hidden="true">✓</span> The mess, taken care of</div>
+            </div>
+            <span class="sparkles" aria-hidden="true">✳</span>
+          </div>
+          <div class="floating-tag">Your space, back in shape ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Simple as that</p>
+          <h2>Your post-party reset, sorted.</h2>
+          <p>Tell us where and when you need a hand. We’ll help get your space feeling like yours again.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⌖</span>
+            <h3>Pick your place</h3>
+            <p>Tell us the StFX-area address or residence where you’d like us to clean.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◷</span>
+            <h3>Choose a time</h3>
+            <p>Share your preferred date and start time, and we’ll have the details in one place.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✳</span>
+            <h3>Enjoy the reset</h3>
+            <p>We focus on the post-party tidy-up so you can focus on the rest of your day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="page" id="reservation-page" data-page="reservation" hidden>
+      <section class="reservation-heading">
+        <div class="wrap">
+          <a class="back-home" href="#home">← Back to Home</a>
+          <p class="eyebrow" style="margin-top: 25px;">Clean X Reservations</p>
+          <h1>Reserve a clean-up.</h1>
+          <p>Choose your location and preferred time for a post-party reset. Use the form below to review your reservation details.</p>
+        </div>
+      </section>
+
+      <section class="booking" id="reserve">
+        <div class="booking-grid wrap">
+          <div class="booking-intro">
+            <p class="eyebrow">Make it a fresh start</p>
+            <h2>Save your spot.</h2>
+            <p>Share a few details about your clean-up and preferred time. We’ll show you a summary when you submit.</p>
+            <ul class="booking-points">
+              <li>Made with StFX students in mind</li>
+              <li>Choose the location and time that work for you</li>
+              <li>No account needed to fill out the form</li>
+            </ul>
+            <p style="margin-top: 28px;"><a class="back-home" href="#home">← Return to the Clean X homepage</a></p>
+          </div>
+
+          <form class="form-card" id="reservation-form">
+            <h3>Clean-up details</h3>
+            <p class="form-intro">Fill in the form to review your reservation details.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="student-name">Your name</label>
+                <input id="student-name" name="name" autocomplete="name" placeholder="e.g. Alex Smith" required>
+              </div>
+              <div class="field">
+                <label for="student-email">Email address</label>
+                <input id="student-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field full">
+                <label for="location">Clean-up location</label>
+                <input id="location" name="location" autocomplete="street-address" placeholder="Residence, street, or building and room" required>
+              </div>
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Preferred start time</label>
+                <input id="time" name="time" type="time" required>
+              </div>
+              <div class="field full">
+                <label for="notes">Anything we should know? <span style="font-weight: 400; color: #78847d;">(optional)</span></label>
+                <textarea id="notes" name="notes" placeholder="A quick note about the space or clean-up"></textarea>
+              </div>
+            </div>
+            <div class="form-foot">
+              <p class="privacy-note">This demo form doesn’t send or save your information. Submitting displays a confirmation on this page only.</p>
+              <button class="button submit-button" type="submit">Review my reservation <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="confirmation" id="confirmation" role="status" aria-live="polite" tabindex="-1"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <a class="brand" href="#home" aria-label="Clean X home">
+        <span class="brand-mark" aria-hidden="true">CX</span>
+        <span>clean x</span>
+      </a>
+      <p>Post-party clean-up for StFX students. A fresh start, right here on campus.</p>
+      <a class="back-home" href="#reservation" style="color: #f0d998;">Reservations →</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#reservation-form");
+    const dateInput = document.querySelector("#date");
+    const confirmation = document.querySelector("#confirmation");
+    const pages = document.querySelectorAll("[data-page]");
+    const routeLinks = document.querySelectorAll("[data-route-link]");
+
+    function showPage() {
+      const currentPage = window.location.hash === "#reservation" ? "reservation" : "home";
+
+      pages.forEach((page) => {
+        page.hidden = page.dataset.page !== currentPage;
+      });
+
+      routeLinks.forEach((link) => {
+        if (link.dataset.routeLink === currentPage) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      document.title = currentPage === "reservation"
+        ? "Reservations — Clean X"
+        : "Clean X — Your morning-after clean-up crew";
+
+      if (window.location.hash === "#how-it-works") {
+        requestAnimationFrame(() => {
+          document.querySelector("#how-it-works").scrollIntoView();
+        });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    function localDateString(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    dateInput.min = localDateString(new Date());
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const details = new FormData(form);
+      const date = new Date(`${details.get("date")}T00:00:00`);
+      const formattedDate = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "long"
+      }).format(date);
+      const formattedTime = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit"
+      }).format(new Date(`2000-01-01T${details.get("time")}`));
+
+      confirmation.replaceChildren();
+      const heading = document.createElement("strong");
+      heading.textContent = "Your reservation details are ready.";
+      const summary = document.createElement("p");
+      summary.textContent = `${details.get("name")} — ${formattedDate} at ${formattedTime}, ${details.get("location")}.`;
+      const note = document.createElement("p");
+      note.textContent = "This is a demo confirmation only; your details have not been sent or saved.";
+      confirmation.append(heading, summary, note);
+      confirmation.classList.add("is-visible");
+      confirmation.focus();
+    });
+  </script>
+</body>
+</html>
