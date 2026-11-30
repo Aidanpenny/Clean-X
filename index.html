@@ -51,8 +51,7 @@
     .nav-links .nav-cta { padding: 11px 17px; border-radius: 4px; background: var(--blue); color: var(--white); }
     .nav-links .nav-cta:hover, .nav-links .nav-cta:focus-visible { background: var(--blue-dark); color: var(--white); }
 
-    .hero { position: relative; overflow: hidden; padding: 82px 0 86px; background: #f5f3f1; }
-    .hero::after { position: absolute; z-index: 0; top: 0; right: 0; width: 8px; height: 100%; background: var(--gold); content: ""; }
+    .hero { position: relative; overflow: hidden; padding: 82px 0 86px; background: linear-gradient(90deg, rgb(245 243 241 / 96%) 0%, rgb(245 243 241 / 86%) 48%, rgb(245 243 241 / 25%) 100%), url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=85") center 46% / cover no-repeat; }
     .hero-grid { position: relative; z-index: 1; }
     .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 64px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
@@ -68,7 +67,7 @@
     .hero-note span { color: var(--blue); font-size: 1.1rem; }
     .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
     .art-card { position: relative; width: min(100%, 410px); min-height: 310px; padding: 30px; border: 1px solid #e6dedc; border-left: 6px solid var(--blue); border-radius: 4px; background: var(--white); box-shadow: var(--shadow); }
-    .art-card::before { position: absolute; top: 0; right: 0; width: 9px; height: 100%; background: #f1e7ce; content: ""; }
+    .art-card::before { content: none; }
     .sun { position: absolute; top: 44px; right: 33px; z-index: 1; width: 28px; height: 28px; border: 2px solid var(--gold); border-radius: 50%; }
     .art-label { position: relative; z-index: 1; color: var(--blue); font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
     .art-title { position: relative; z-index: 1; max-width: 240px; margin: 27px 0 25px; font-size: 2.45rem; line-height: 1.03; letter-spacing: -.07em; }
@@ -102,6 +101,15 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 14px; }
     .field { display: grid; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
+    .package-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .package-option { position: relative; }
+    .package-option input { position: absolute; width: 1px; min-height: 1px; opacity: 0; }
+    .package-option label { min-height: 100%; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 4px 12px; padding: 16px; border: 1px solid #d8d3d1; border-radius: 4px; background: #fff; cursor: pointer; }
+    .package-option input:checked + label { border: 2px solid var(--blue); padding: 15px; background: #f4f7fa; }
+    .package-option input:focus-visible + label { outline: 3px solid #6f9dc9; outline-offset: 3px; }
+    .package-name { font-size: .92rem; }
+    .package-price { color: var(--blue); font-size: .92rem; }
+    .package-description { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; font-weight: 400; line-height: 1.5; }
     label { font-size: .83rem; font-weight: 750; }
     input, select, textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid #d8d3d1; border-radius: 4px; background: #fff; color: var(--ink); }
     input::placeholder, textarea::placeholder { color: #9aa59e; }
@@ -152,6 +160,7 @@
       .form-card { padding: 23px 18px; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
+      .package-options { grid-template-columns: 1fr; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -186,7 +195,6 @@
         </div>
         <div class="hero-art" aria-label="Illustration of a tidy, refreshed space">
           <div class="art-card">
-            <span class="art-label">The morning-after reset</span>
             <span class="sun" aria-hidden="true"></span>
             <h2 class="art-title">We handle<br>the aftermath.</h2>
             <div class="checklist">
@@ -196,7 +204,6 @@
             </div>
             <span class="sparkles" aria-hidden="true">✳</span>
           </div>
-          <div class="floating-tag">Your space, back in shape ✨</div>
         </div>
       </div>
     </section>
@@ -204,7 +211,6 @@
     <section class="details" id="how-it-works">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">Simple as that</p>
           <h2>Your post-party reset, sorted.</h2>
           <p>Tell us where and when you need a hand. We’ll help get your space feeling like yours again.</p>
         </div>
@@ -242,7 +248,6 @@
       <section class="booking" id="reserve">
         <div class="booking-grid wrap">
           <div class="booking-intro">
-            <p class="eyebrow">Make it a fresh start</p>
             <h2>Save your spot.</h2>
             <p>Share a few details about your clean-up and preferred time. We’ll show you a summary when you submit.</p>
             <ul class="booking-points">
@@ -257,6 +262,27 @@
             <h3>Clean-up details</h3>
             <p class="form-intro">Fill in the form to review your reservation details.</p>
             <div class="form-grid">
+              <fieldset class="field full" style="margin: 0; padding: 0; border: 0;">
+                <legend style="margin-bottom: 7px; font-size: .83rem; font-weight: 750;">Choose a package</legend>
+                <div class="package-options">
+                  <div class="package-option">
+                    <input id="basic-package" name="package" type="radio" value="Basic package - 2 hours - $100" required>
+                    <label for="basic-package">
+                      <span class="package-name">Basic package</span>
+                      <span class="package-price">$100</span>
+                      <span class="package-description">Up to 2 hours for small clean-ups.</span>
+                    </label>
+                  </div>
+                  <div class="package-option">
+                    <input id="deep-package" name="package" type="radio" value="Deep cleaning package - up to 6 hours - $400">
+                    <label for="deep-package">
+                      <span class="package-name">Deep cleaning</span>
+                      <span class="package-price">$400</span>
+                      <span class="package-description">Full cleaning for large house parties.</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
               <div class="field">
                 <label for="student-name">Your name</label>
                 <input id="student-name" name="name" autocomplete="name" placeholder="e.g. Alex Smith" required>
@@ -369,7 +395,7 @@
       const heading = document.createElement("strong");
       heading.textContent = "Your reservation details are ready.";
       const summary = document.createElement("p");
-      summary.textContent = `${details.get("name")} — ${formattedDate} at ${formattedTime}, ${details.get("location")}.`;
+      summary.textContent = `${details.get("name")} — ${details.get("package")} — ${formattedDate} at ${formattedTime}, ${details.get("location")}.`;
       const note = document.createElement("p");
       note.textContent = "This is a demo confirmation only; your details have not been sent or saved.";
       confirmation.append(heading, summary, note);
